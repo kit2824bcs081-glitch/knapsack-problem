@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroDrop | Intelligent Payload Optimization</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Toast Notifications CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="drone-icon"><path d="M5 9c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2z"/><path d="M19 9c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2z"/><path d="M12 21c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2z"/><path d="M12 3c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2z"/><path d="M8 12h8"/><path d="M12 8v8"/><path d="m3 3 18 18"/></svg>
+                <span>AeroDrop</span>
+            </a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">How it Works</a>
+                <a href="#features">Features</a>
+                <a href="#app" class="nav-btn">Launch App</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">Solving the 0/1 Knapsack Problem</div>
+            <h1 class="hero-title">Mission-Critical <br><span class="gradient-text">Payload Optimization</span></h1>
+            <p class="hero-subtitle">AeroDrop uses dynamic programming to calculate the absolute optimal loadout for disaster response drones, maximizing survival value under strict weight constraints.</p>
+            <div class="hero-actions">
+                <a href="#app" class="btn primary-btn btn-lg">Start Simulating</a>
+                <a href="#about" class="btn secondary-btn btn-lg">Learn the Math</a>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-num">O(nW)</span>
+                    <span class="stat-label">Time Complexity</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num">100%</span>
+                    <span class="stat-label">Optimal Accuracy</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num">&lt;1ms</span>
+                    <span class="stat-label">Compute Time</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- App / Dashboard Section -->
+    <section id="app" class="app-section">
+        <div class="section-container">
+            <div class="app-header">
+                <h2>Flight Command Interface</h2>
+                <p>Configure your packages, set the drone limit, and initialize the knapsack algorithm.</p>
+            </div>
+            
+            <div class="dashboard-wrapper">
+                <!-- Left Side: Items Management -->
+                <div class="panel items-panel">
+                    <div class="panel-header">
+                        <h3>Inventory Manifest</h3>
+                        <span class="badge" id="item-count">0 items</span>
+                    </div>
+                    
+                    <div class="item-list-container">
+                        <ul id="item-list" class="item-list">
+                            <!-- Items will be rendering here -->
+                        </ul>
+                    </div>
+
+                    <div class="add-item-form">
+                        <h4>Deploy New Package</h4>
+                        <form id="add-form">
+                            <div class="input-group">
+                                <label for="item-name">Package Name</label>
+                                <input type="text" id="item-name" placeholder="e.g. Satphone" required autocomplete="off">
+                            </div>
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label for="item-weight">Weight (kg)</label>
+                                    <input type="number" id="item-weight" min="1" placeholder="3" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="item-value">Priority Value</label>
+                                    <input type="number" id="item-value" min="1" max="1000" placeholder="50" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn outline-btn">Add Package to Roster</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Side: Dashboard & Results -->
+                <div class="panel logic-panel">
+                    <div class="drone-config">
+                        <h3>Drone Configuration</h3>
+                        <div class="capacity-setter">
+                            <div class="cap-info">
+                                <label for="max-capacity">Max Payload Capacity (kg)</label>
+                                <p class="subtext">The strict weight limit of the drone.</p>
+                            </div>
+                            <div class="cap-control">
+                                <input type="number" id="max-capacity" value="10" min="1">
+                                <button id="optimize-btn" class="btn action-btn glow">Calculate Optimal Loadout</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="results-container">
+                        <h3>Mission Telemetry</h3>
+                        <div class="metrics-grid">
+                            <div class="metric-card highlight">
+                                <div class="metric-icon">⭐</div>
+                                <div class="metric-data">
+                                    <span class="metric-label">Maximized Value</span>
+                                    <span class="metric-value result-glow" id="res-value">0</span>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-icon">⚖️</div>
+                                <div class="metric-data">
+                                    <span class="metric-label">Total Weight Used</span>
+                                    <span class="metric-value"><span id="res-weight">0</span> <span class="unit">/ <span id="res-capacity">10</span> kg</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="selected-items">
+                            <h4>Optimized Payload Loadout</h4>
+                            <ul id="selected-list" class="item-list minimalist">
+                                <li class="empty-state">Awaiting launch protocol...</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brute Force Combinations Visualizer (Requested Format) -->
+            <div class="panel bf-panel hidden" id="bf-section" style="margin-top: 2rem;">
+                <div class="panel-header">
+                    <h3>All Possible Choices (Brute-Force Analysis)</h3>
+                    <div class="complexity-badges">
+                        <span class="badge complexity" title="Time">Time: O(2ⁿ)</span>
+                    </div>
+                </div>
+                
+                <div class="bf-content">
+                    <div class="bf-section-title">🔹 Given:</div>
+                    <div class="bf-given-data" id="bf-given">
+                        <!-- Given data populated here -->
+                    </div>
+
+                    <div class="bf-section-title">🔹 Possible Choices:</div>
+                    <div class="table-wrapper">
+                        <table class="bf-table" id="bf-table">
+                            <thead>
+                                <tr>
+                                    <th>Items Selected</th>
+                                    <th>Total Weight</th>
+                                    <th>Total Value</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bf-tbody">
+                                <!-- Combinations go here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="bf-section-title">🔹 Final Answer:</div>
+                    <div class="bf-final-answer" id="bf-final">
+                        <!-- Final answer populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Programming Matrix Visualizer -->
+            <div class="panel dp-panel hidden" id="dp-section">
+                <div class="panel-header">
+                    <h3>Matrix Analysis (Dynamic Programming)</h3>
+                    <div class="complexity-badges">
+                        <span class="badge complexity" title="Time">Time: O(nW)</span>
+                        <span class="badge complexity" title="Space">Space: O(nW)</span>
+                    </div>
+                </div>
+                <p class="dp-desc">
+                    The algorithm operates using the core State Transition Formula:
+                    <br><br>
+                    <code style="font-size: 1.1rem; padding: 10px; display: inline-block; background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); border-radius: 8px;">dp[i][w] = max(dp[i−1][w], vᵢ + dp[i−1][w−wᵢ])</code>
+                    <br><br>
+                    Where <code>dp[i][w]</code> represents the maximum survival value using the first <code>i</code> items with a weight limit of <code>w</code>, evaluating if the current item's value (<code>vᵢ</code>) plus the remaining capacity is better than leaving it.
+                </p>
+                <div class="table-wrapper">
+                    <table id="dp-table">
+                        <!-- DP Table rendered by JS -->
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secondary info sections -->
+    <section id="features" class="features-section">
+        <div class="section-container">
+            <div class="section-title">
+                <h2>Why AeroDrop?</h2>
+                <p>A flawless demonstration of algorithmic application.</p>
+            </div>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Real-time Computation</h3>
+                    <p>The Dynamic Programming algorithm runs in standard JavaScript, recalculating the optimal loadout matrix in under a millisecond within your browser.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Intelligent Backtracking</h3>
+                    <p>Unlike greedy algorithms that might fail to find the absolute maximum, AeroDrop ensures the mathematical maximum is picked every single time.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Transparent Execution</h3>
+                    <p>By outputting the exact DP array to the screen, we bridge the gap between abstract computer science math and concrete visual evidence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="section-container">
+            <div class="about-content">
+                <h2>The 0/1 Knapsack Problem</h2>
+                <p>The Knapsack problem is a classic algorithm in computer science. Given a set of items, each with a weight and a value, the objective is to determine exactly which items to include in a collection so that the total weight is less than or equal to a given limit while the total value is as large as possible.</p>
+                
+                <div style="background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0;">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">Mathematical Formulation</h3>
+                    <p style="margin-bottom: 0.5rem;"><strong>Objective Function (Maximize Value):</strong><br> 
+                    <code style="color: #10b981; font-size: 1.1rem; font-weight: bold; padding: 4px;">Maximize &sum;<sub>i=1</sub><sup>n</sup> vᵢxᵢ</code></p>
+                    <p><strong>Capacity Constraint (Stay within Weight):</strong><br>
+                    <code style="color: #ef4444; font-size: 1.1rem; font-weight: bold; padding: 4px;">Subject to &sum;<sub>i=1</sub><sup>n</sup> wᵢxᵢ &le; W</code></p>
+                    <p style="font-size: 0.9rem; margin-top: 1rem;"><em>Where xᵢ ∊ {0, 1} indicating whether item `i` is picked or not.</em></p>
+                </div>
+
+                <p>In this **0/1 variation**, we are restricted to exactly one of each item. It cannot be solved perfectly using a simple greedy approach. It requires the <strong>Dynamic Programming</strong> equation referenced in the matrix viewer above to ensure the absolute optimal combination is mathematically guaranteed.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="section-container footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="drone-icon"><path d="M5 9c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2z"/><path d="M19 9c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2z"/><path d="M12 21c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2z"/><path d="M12 3c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2z"/><path d="M8 12h8"/><path d="M12 8v8"/><path d="m3 3 18 18"/></svg>
+                    AeroDrop Algorithm
+                </div>
+                <p>A high-performance algorithmic demonstration of the 0/1 Knapsack Problem for emergency drone operations. Built for Design & Analysis of Algorithms.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Engineered By</h4>
+                <ul>
+                    <li>Computer Science DAA Miniproject</li>
+                    <li>O(nW) Implementation</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AeroDrop Simulation. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
